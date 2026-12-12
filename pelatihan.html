@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Detail Pelatihan — Fresh Consultant</title>
+<meta name="robots" content="noindex, follow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body data-page="detail" data-root="">
+<a class="skip-link" href="#main">Lewati ke konten utama</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="Fresh Consultant — Beranda">
+      <img src="assets/img/logo-blue.webp" alt="Fresh Consultant" width="158" height="34">
+    </a>
+    <nav class="site-nav" id="site-nav" aria-label="Navigasi utama">
+      <a class="nav-link" href="index.html" data-nav="beranda">Beranda</a>
+      <a class="nav-link" href="index.html#tentang" data-nav="tentang">Tentang Kami</a>
+      <div class="nav-drop" data-nav-drop>
+        <button class="nav-link" type="button" aria-expanded="false" aria-controls="nav-pelatihan" aria-current="page">
+          Pelatihan
+          <svg class="od-icon chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="nav-drop-panel" id="nav-pelatihan">
+          <a href="index.html#sertifikasi">Pelatihan Sertifikasi</a>
+          <a href="index.html#non-sertifikasi">Pelatihan Non Sertifikasi</a>
+          <a href="index.html#cari">Cari Semua Pelatihan</a>
+        </div>
+      </div>
+      <button class="nav-link" type="button" data-soon="Artikel">Artikel</button>
+      <button class="nav-link" type="button" data-soon="Aktivitas">Aktivitas</button>
+      <a class="nav-link" href="index.html#kontak" data-nav="kontak">Kontak</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" type="button" data-search-jump aria-label="Cari pelatihan">
+        <svg class="od-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      </button>
+      <a class="btn btn--primary btn--contact" href="index.html#kontak">Hubungi Kami</a>
+      <button class="icon-btn nav-toggle" type="button" id="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Buka menu navigasi">
+        <svg class="od-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="legal-main">
+  <div class="container">
+    <div class="redirect-card" id="redirect-card">
+      <p class="eyebrow">Detail Pelatihan</p>
+      <h1>Membuka halaman pelatihan…</h1>
+      <p>Bila halaman tidak terbuka otomatis, pilih pelatihan dari katalog.</p>
+      <a class="btn btn--primary" href="index.html#cari">Lihat Katalog Pelatihan</a>
+    </div>
+    <div id="redirect-list" hidden>
+      <h2>Pilih pelatihan</h2>
+      <ul class="redirect-list"></ul>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer" id="kontak">
+  <div class="container">
+    <div class="footer-bottom" style="border-top:0;padding-top:0;">
+      <p class="footer-copy">Copyright 2026. PT FRESH GALANG MANDIRI</p>
+      <p class="footer-copy"><a href="index.html#kontak" style="color:#fff;">Hubungi Kami</a></p>
+    </div>
+  </div>
+</footer>
+
+<div class="form-status" id="toast" role="status" aria-live="polite" hidden></div>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/common.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const FC = window.FC;
+    const params = new URLSearchParams(window.location.search);
+    const slug = params.get('slug');
+    const judul = params.get('judul');
+    const course =
+      (slug && FC.getCourses().find(function (item) { return item.slug === slug; })) ||
+      (judul && FC.findCourse(judul)) ||
+      null;
+
+    if (course) {
+      window.location.replace(FC.courseUrl(course));
+      return;
+    }
+
+    document.getElementById('redirect-card').hidden = true;
+    const list = document.getElementById('redirect-list');
+    list.hidden = false;
+    list.querySelector('.redirect-list').innerHTML = FC.getCourses()
+      .filter(function (item) { return FC.upcomingSessions(item).length; })
+      .map(function (item) {
+        return '<li><a href="' + FC.courseUrl(item) + '">' + FC.escapeHtml(item.title) + '</a><span>' + FC.escapeHtml(item.category) + ' · ' + FC.escapeHtml(item.topic) + '</span></li>';
+      })
+      .join('');
+  });
+</script>
+</body>
+</html>

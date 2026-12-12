@@ -1,0 +1,15 @@
+{
+  "name": "fresh-consultant",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Situs pelatihan Fresh Consultant — katalog, detail, dan pendaftaran sesuai PRD.",
+  "scripts": {
+    "build": "node scripts/build.js",
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "serve": "node server.js"
+  },
+  "engines": {
+    "node": ">=20.6"
+  }
+}

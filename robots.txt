@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /pendaftaran.html
+Sitemap: https://www.freshconsultant.co.id/sitemap.xml

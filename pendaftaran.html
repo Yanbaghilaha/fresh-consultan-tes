@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pendaftaran Pelatihan — Fresh Consultant</title>
+<meta name="description" content="Daftar pelatihan K3 dan sertifikasi kompetensi dalam tiga langkah. Tim Fresh Consultant menghubungi Anda dalam 1×24 jam kerja.">
+<meta name="robots" content="noindex, follow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body data-page="pendaftaran" data-root="">
+<a class="skip-link" href="#main">Lewati ke konten utama</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="Fresh Consultant — Beranda">
+      <img src="assets/img/logo-blue.webp" alt="Fresh Consultant" width="158" height="34">
+    </a>
+
+    <nav class="site-nav" id="site-nav" aria-label="Navigasi utama">
+      <a class="nav-link" href="index.html" data-nav="beranda">Beranda</a>
+      <a class="nav-link" href="index.html#tentang" data-nav="tentang">Tentang Kami</a>
+      <div class="nav-drop" data-nav-drop>
+        <button class="nav-link" type="button" aria-expanded="false" aria-controls="nav-pelatihan">
+          Pelatihan
+          <svg class="od-icon chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="nav-drop-panel" id="nav-pelatihan">
+          <a href="index.html#sertifikasi">Pelatihan Sertifikasi</a>
+          <a href="index.html#non-sertifikasi">Pelatihan Non Sertifikasi</a>
+          <a href="index.html#cari">Cari Semua Pelatihan</a>
+        </div>
+      </div>
+      <button class="nav-link" type="button" data-soon="Artikel">Artikel</button>
+      <button class="nav-link" type="button" data-soon="Aktivitas">Aktivitas</button>
+      <a class="nav-link" href="index.html#kontak" data-nav="kontak">Kontak</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="icon-btn" type="button" data-search-jump aria-label="Cari pelatihan">
+        <svg class="od-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      </button>
+      <a class="btn btn--primary btn--contact" href="index.html#kontak">Hubungi Kami</a>
+      <button class="icon-btn nav-toggle" type="button" id="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Buka menu navigasi">
+        <svg class="od-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="register-main">
+  <div class="container">
+    <div class="register-shell">
+      <aside class="register-aside">
+        <h1>Pendaftaran Pelatihan</h1>
+        <p>Lengkapi data secara bertahap</p>
+        <figure class="register-photo">
+          <img src="assets/img/person-register.webp" alt="Peserta menyiapkan pendaftaran pelatihan" width="1129" height="1083">
+        </figure>
+      </aside>
+
+      <div class="register-panel">
+        <div id="register-flow">
+          <h2 id="flow-title">Daftarkan kebutuhan pelatihan Anda</h2>
+
+          <div class="stepper" aria-hidden="true">
+            <div class="step-bar is-current" data-bar="1"><span></span></div>
+            <div class="step-bar" data-bar="2"><span></span></div>
+            <div class="step-bar" data-bar="3"><span></span></div>
+          </div>
+          <div class="step-caption">
+            <span>Langkah <strong data-step-number>1</strong> dari 3</span>
+            <span data-step-name>Kebutuhan Pelatihan</span>
+          </div>
+
+          <hr class="divider">
+
+          <form id="register-form" novalidate>
+            <input type="hidden" name="slug" value="">
+            <div class="hp-field" aria-hidden="true">
+              <label for="r-website">Website</label>
+              <input id="r-website" name="website" type="text" tabindex="-1" autocomplete="off">
+            </div>
+
+            <!-- Step 1 -->
+            <section class="step-page" data-step="1" aria-labelledby="step1-heading">
+              <h3 class="panel-heading" id="step1-heading" tabindex="-1">Informasi Pelatihan</h3>
+
+              <fieldset class="choice-field">
+                <legend>Pendaftaran atas nama</legend>
+                <div class="choice-row">
+                  <label class="choice-pill">
+                    <input type="radio" name="atas_nama" value="Perusahaan" checked>
+                    <span>Perusahaan</span>
+                  </label>
+                  <label class="choice-pill">
+                    <input type="radio" name="atas_nama" value="Perorangan">
+                    <span>Perorangan</span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <div class="form-grid">
+                <div class="field span-2">
+                  <label for="r-judul">Judul Pelatihan <span class="req" aria-hidden="true">*</span></label>
+                  <input id="r-judul" name="judul" type="text" list="daftar-pelatihan" placeholder="Pilih dari katalog atau tulis judul pelatihan" required autocomplete="off">
+                  <datalist id="daftar-pelatihan"></datalist>
+                  <p class="form-note" id="katalog-note" hidden></p>
+                </div>
+                <div class="field span-2" id="sesi-field">
+                  <label for="r-sesi">Sesi yang Diinginkan</label>
+                  <select id="r-sesi" name="sesi">
+                    <option value="">Pilih sesi (opsional)</option>
+                  </select>
+                  <p class="form-note">Kosongkan bila Anda ingin tim kami menawarkan jadwal lain.</p>
+                </div>
+                <div class="field">
+                  <label for="r-jumlah">Jumlah Peserta</label>
+                  <input id="r-jumlah" name="jumlah" type="number" min="1" max="200" step="1" inputmode="numeric" value="1" placeholder="Contoh: 10">
+                  <p class="form-note">1 sampai 200 orang.</p>
+                </div>
+                <div class="field" id="perusahaan-field">
+                  <label for="r-perusahaan">Nama Perusahaan <span class="req" aria-hidden="true">*</span></label>
+                  <input id="r-perusahaan" name="perusahaan" type="text" placeholder="Masukkan nama perusahaan" required autocomplete="organization">
+                </div>
+              </div>
+
+              <div class="register-actions">
+                <span></span>
+                <button class="btn btn--primary" type="button" data-next="2">
+                  Selanjutnya
+                  <svg class="od-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+                </button>
+              </div>
+            </section>
+
+            <!-- Step 2 -->
+            <section class="step-page" data-step="2" aria-labelledby="step2-heading" hidden>
+              <h3 class="panel-heading" id="step2-heading" tabindex="-1">Informasi Kontak</h3>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="r-pic" id="pic-label">Nama PIC <span class="req" aria-hidden="true">*</span></label>
+                  <input id="r-pic" name="pic" type="text" placeholder="Nama penanggung jawab" required autocomplete="name">
+                </div>
+                <div class="field">
+                  <label for="r-jabatan">Jabatan</label>
+                  <input id="r-jabatan" name="jabatan" type="text" placeholder="Contoh: HRD Manager" autocomplete="organization-title">
+                </div>
+                <div class="field">
+                  <label for="r-email">Email <span class="req" aria-hidden="true">*</span></label>
+                  <input id="r-email" name="email" type="email" placeholder="nama@perusahaan.com" required autocomplete="email">
+                </div>
+                <div class="field">
+                  <label for="r-hp">No HP <span class="req" aria-hidden="true">*</span></label>
+                  <input id="r-hp" name="hp" type="tel" inputmode="tel" placeholder="Contoh: 0812 3456 7890" required autocomplete="tel">
+                </div>
+              </div>
+              <div class="register-actions">
+                <button class="btn btn--back" type="button" data-back="1">
+                  <svg class="od-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>
+                  Kembali
+                </button>
+                <button class="btn btn--primary" type="button" data-next="3">
+                  Selanjutnya
+                  <svg class="od-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+                </button>
+              </div>
+            </section>
+
+            <!-- Step 3 -->
+            <section class="step-page" data-step="3" aria-labelledby="step3-heading" hidden>
+              <h3 class="panel-heading" id="step3-heading" tabindex="-1">Konfirmasi Data</h3>
+
+              <div class="summary-card">
+                <div class="summary-head">
+                  <span>Kebutuhan pelatihan</span>
+                  <button class="text-link" type="button" data-back="1">Ubah</button>
+                </div>
+                <dl style="margin:0;">
+                  <div class="summary-row"><dt>Atas nama</dt><dd data-summary="atas-nama">—</dd></div>
+                  <div class="summary-row"><dt>Judul Pelatihan</dt><dd data-summary="judul">—</dd></div>
+                  <div class="summary-row"><dt>Sesi</dt><dd data-summary="sesi">—</dd></div>
+                  <div class="summary-row"><dt>Jumlah Peserta</dt><dd data-summary="jumlah">—</dd></div>
+                  <div class="summary-row"><dt>Nama Perusahaan</dt><dd data-summary="perusahaan">—</dd></div>
+                </dl>
+              </div>
+
+              <div class="summary-card">
+                <div class="summary-head">
+                  <span>Informasi kontak</span>
+                  <button class="text-link" type="button" data-back="2">Ubah</button>
+                </div>
+                <dl style="margin:0;">
+                  <div class="summary-row"><dt>Nama PIC</dt><dd data-summary="pic">—</dd></div>
+                  <div class="summary-row"><dt>Jabatan</dt><dd data-summary="jabatan">—</dd></div>
+                  <div class="summary-row"><dt>Email</dt><dd data-summary="email">—</dd></div>
+                  <div class="summary-row"><dt>No HP</dt><dd data-summary="hp">—</dd></div>
+                </dl>
+              </div>
+
+              <div class="field">
+                <label class="check-field" for="r-setuju">
+                  <input id="r-setuju" name="setuju" type="checkbox" required>
+                  <span>Data yang saya isi sudah benar. Saya menyetujui tim Fresh Consultant menghubungi saya untuk proses pendaftaran dan telah membaca <a href="kebijakan-privasi.html" target="_blank" rel="noopener">Kebijakan Privasi</a>.</span>
+                </label>
+              </div>
+
+              <div class="register-actions">
+                <button class="btn btn--back" type="button" data-back="2">
+                  <svg class="od-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>
+                  Kembali
+                </button>
+                <button class="btn btn--primary" type="submit" id="submit-btn">Kirim Pendaftaran</button>
+              </div>
+            </section>
+          </form>
+
+          <p class="form-status" id="register-status" role="alert" aria-live="assertive" hidden></p>
+        </div>
+
+        <div class="success-view" id="success-view" hidden aria-live="polite">
+          <span class="success-badge" aria-hidden="true">
+            <svg class="od-icon" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+          </span>
+          <h2>Pendaftaran terkirim</h2>
+          <p>Terima kasih, <strong data-success-name>Bapak/Ibu</strong>. Pendaftaran Anda sudah tersimpan dan diteruskan ke tim admin. Kami akan menghubungi Anda dalam 1×24 jam kerja untuk konfirmasi jadwal, kuota, dan biaya pelatihan.</p>
+          <p class="ref-code">Nomor referensi <strong data-ref>—</strong></p>
+          <p class="success-session">Sesi: <strong data-success-session>Jadwal akan dikonfirmasi tim kami</strong></p>
+          <p class="form-note">Salinan konfirmasi dikirim ke email Anda bila layanan email situs aktif. Simpan nomor referensi untuk korespondensi.</p>
+          <div class="success-actions">
+            <a class="btn btn--primary" href="index.html">Kembali ke Beranda</a>
+            <a class="btn btn--ghost" href="index.html#sertifikasi">Lihat Pelatihan Lain</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer" id="kontak">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand" id="tentang">
+        <img class="footer-logo" src="assets/img/logo-white.svg" alt="Fresh Consultant" width="196" height="108">
+        <p class="footer-brand-name">PT FRESH GALANG MANDIRI</p>
+        <hr class="footer-rule">
+        <p class="footer-address" data-contact="address">No. 41/B1, Perum Nitikan Jaya Residence Jl. Nitikan Baru, Sorosutan, Kec. Umbulharjo, Kota Yogyakarta, Daerah Istimewa Yogyakarta 55162</p>
+        <div class="footer-badges">
+          <div>
+            <span class="badge-group-label">Terdaftar di</span>
+            <img class="badge-alpik3" src="assets/img/badge-alpik3.webp" alt="Terdaftar di ALPIK3" width="116" height="43">
+          </div>
+          <div>
+            <span class="badge-group-label">Tersertifikasi</span>
+            <div class="badge-mini-row">
+              <img src="assets/img/badge-iso-9001.webp" alt="ISO 9001:2015" width="46" height="46">
+              <img src="assets/img/badge-iso-45001.webp" alt="ISO 45001:2018" width="46" height="46">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h2>Navigasi</h2>
+        <ul class="footer-nav">
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="index.html#tentang">Tentang Kami</a></li>
+          <li><a href="index.html#sertifikasi">Pelatihan Sertifikasi</a></li>
+          <li><a href="index.html#non-sertifikasi">Pelatihan Non Sertifikasi</a></li>
+          <li><a href="kebijakan-privasi.html">Kebijakan Privasi</a></li>
+          <li><a href="index.html#kontak">Kontak</a></li>
+          <li><button type="button" data-soon="Artikel">Artikel</button></li>
+          <li><button type="button" data-soon="Aktivitas">Aktivitas</button></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h2>Butuh bantuan?</h2>
+        <div class="contact-row">
+          <span class="contact-ico" aria-hidden="true">
+            <svg class="od-icon" viewBox="0 0 24 24"><path d="M6.5 3h3l1.8 4.2-2.2 1.6a12.4 12.4 0 0 0 6.1 6.1l1.6-2.2L21 14.5v3a2.5 2.5 0 0 1-2.7 2.5A16.5 16.5 0 0 1 3.5 5.7 2.5 2.5 0 0 1 6 3Z"/></svg>
+          </span>
+          <div>
+            <strong>Kontak</strong>
+            <a href="tel:+622744221986" data-contact="phoneHref" data-contact-text="phone">(0274) 422-1986</a>
+          </div>
+        </div>
+        <div class="contact-row">
+          <span class="contact-ico" aria-hidden="true">
+            <svg class="od-icon" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg>
+          </span>
+          <div>
+            <strong>Email</strong>
+            <a href="mailto:fresh.consultant@yahoo.com" data-contact="email">fresh.consultant@yahoo.com</a>
+          </div>
+        </div>
+        <div class="contact-row">
+          <span class="contact-ico" aria-hidden="true">
+            <svg class="od-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          </span>
+          <div>
+            <strong>Jam layanan</strong>
+            <span data-contact="hours">Senin – Jumat, 08.00 – 16.00 WIB</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-copy">Copyright 2026. PT FRESH GALANG MANDIRI</p>
+      <div class="social-row">
+        <a href="https://www.linkedin.com/" aria-label="LinkedIn Fresh Consultant" target="_blank" rel="noopener">
+          <svg class="od-icon od-icon--fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.94 8.5H4.56V19h2.38V8.5ZM5.75 7.4a1.38 1.38 0 1 0 0-2.76 1.38 1.38 0 0 0 0 2.76ZM19 13.4c0-2.9-1.55-4.25-3.62-4.25-1.67 0-2.42.92-2.84 1.56V8.5H10.2V19h2.38v-5.6c0-1.1.49-1.75 1.47-1.75.95 0 1.4.64 1.4 1.75V19H19v-5.6Z"/></svg>
+        </a>
+        <a href="https://www.instagram.com/" aria-label="Instagram Fresh Consultant" target="_blank" rel="noopener">
+          <svg class="od-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.9" r="1" fill="currentColor" stroke="none"/></svg>
+        </a>
+        <a href="https://www.facebook.com/" aria-label="Facebook Fresh Consultant" target="_blank" rel="noopener">
+          <svg class="od-icon od-icon--fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-8h2.7l.4-3.1h-3.1V7.9c0-.9.25-1.5 1.55-1.5h1.65V3.6c-.3-.04-1.3-.13-2.45-.13-2.43 0-4.1 1.48-4.1 4.2v2.24H7.4V13h2.75v8h3.35Z"/></svg>
+        </a>
+        <a href="https://www.youtube.com/" aria-label="YouTube Fresh Consultant" target="_blank" rel="noopener">
+          <svg class="od-icon od-icon--fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 8.2a2.5 2.5 0 0 0-1.76-1.77C18.3 6 12 6 12 6s-6.3 0-7.84.43A2.5 2.5 0 0 0 2.4 8.2 26 26 0 0 0 2 12c0 1.28.13 2.55.4 3.8a2.5 2.5 0 0 0 1.76 1.77C5.7 18 12 18 12 18s6.3 0 7.84-.43a2.5 2.5 0 0 0 1.76-1.77c.27-1.25.4-2.52.4-3.8 0-1.28-.13-2.55-.4-3.8Z"/><path d="m10 15 5-3-5-3v6Z" fill="#fff" stroke="none"/></svg>
+        </a>
+        <a href="https://www.tiktok.com/" aria-label="TikTok Fresh Consultant" target="_blank" rel="noopener">
+          <svg class="od-icon od-icon--fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 3c.4 2.2 1.9 3.7 4.1 4v3c-1.6 0-3-.5-4.1-1.4v5.9a5.8 5.8 0 1 1-5-5.75v3.06a2.8 2.8 0 1 0 2 2.67V3h3Z"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div class="form-status" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/common.js"></script>
+<script src="assets/js/register.js"></script>
+</body>
+</html>
